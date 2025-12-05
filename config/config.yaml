@@ -1,0 +1,22 @@
+traffic_monitoring:
+  video_source: 0  # 0 for webcam, or path to video file
+  detection_model: "yolov8n.pt"
+  confidence_threshold: 0.5
+  tracking_enabled: true
+  
+traffic_lights:
+  default_green_time: 30  # seconds
+  default_red_time: 5     # seconds
+  adaptive_timing: true
+  max_green_time: 60
+  min_green_time: 15
+
+analytics:
+  save_data: true
+  data_file: "data/traffic_data.csv"
+  report_interval: 300  # seconds (5 minutes)
+
+display:
+  show_video: true
+  save_output: false
+  output_path: "data/output_video.mp4"

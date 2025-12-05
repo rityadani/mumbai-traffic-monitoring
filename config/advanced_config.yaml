@@ -1,0 +1,64 @@
+traffic_monitoring:
+  video_source: 0  # 0 for webcam, or path to video file
+  detection_model: "yolov8n.pt"
+  confidence_threshold: 0.5
+  tracking_enabled: true
+  multi_threading: true
+  
+traffic_lights:
+  default_green_time: 30  # seconds
+  default_red_time: 5     # seconds
+  default_yellow_time: 3  # seconds
+  adaptive_timing: true
+  max_green_time: 60
+  min_green_time: 15
+  
+speed_detection:
+  enabled: true
+  pixels_per_meter: 50    # Calibration for speed calculation
+  speed_limit: 60         # km/h
+  violation_threshold: 65 # km/h
+  
+license_plate:
+  enabled: true
+  ocr_confidence: 0.5
+  plate_validation: true
+  
+analytics:
+  save_data: true
+  data_file: "data/traffic_data.csv"
+  report_interval: 300  # seconds (5 minutes)
+  auto_cleanup_days: 30
+  
+database:
+  enabled: true
+  db_path: "database/traffic.db"
+  backup_enabled: true
+  backup_interval: 24  # hours
+  
+web_dashboard:
+  enabled: true
+  port: 8050
+  auto_refresh: 5  # seconds
+  
+display:
+  show_video: true
+  save_output: false
+  output_path: "data/output_video.mp4"
+  ui_theme: "dark"
+  
+performance:
+  max_fps: 30
+  frame_skip: 1
+  gpu_acceleration: false
+  
+alerts:
+  speed_violations: true
+  traffic_congestion: true
+  system_errors: true
+  email_notifications: false
+  
+security:
+  data_encryption: false
+  access_logging: true
+  api_key_required: false
